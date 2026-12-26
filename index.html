@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Usage, Rules, and Checkability · Wittgenstein and Checkable AI Practice</title>
+<meta name="description" content="An independent working notebook grounded in Wittgenstein's primary texts and independently reproducible facts in mathematics and AI engineering: language-games, rule-following, externalized notation, and checkability.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar" id="top">
+  <div class="topbar-in">
+    <a class="brand" href="#top"><span class="brand-mark">W</span><span>Usage, Rules, and Checkability</span></a>
+    <nav class="cp-nav" aria-label="Section navigation">
+      <a href="#sources">Primary Sources</a>
+      <a href="#lab">Concept Labs</a>
+      <a href="#reflect">Reflection Workbench</a>
+      <a href="#manual">AI Manual</a>
+      <a href="#method">Methodology</a>
+      <a href="#verify">Verification</a>
+    </nav>
+    <button class="btn" id="themeBtn" type="button" aria-label="Toggle light and dark theme">◐</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero" id="intro">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">Independent research notes · Philosophy and engineering</div>
+        <h1>Mathematical certainty does not dwell in the heavens;<br>it lives in checkable practice</h1>
+        <p class="hero-meta">Anchored in Wittgenstein's primary texts and independently reproducible facts, this notebook asks how rules are followed, why computation needs external notation, and what makes an AI output true.</p>
+        <div class="hero-cta">
+          <a class="btn" href="#sources">Start with the sources</a>
+          <a class="btn" href="#lab">Run the experiments</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="k">Core thesis</div>
+        <p>Mathematical normativity comes neither from a transcendent realm of ideas nor from "anything goes". It comes from <strong>training, inscription, correction, and shared criteria</strong> — a form of life.</p>
+        <div class="mini">Externalizing implicit reasoning into a checkable sequence of signs is the bridge between philosophical reflection and AI engineering practice.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec-head" id="sources">
+    <span class="sec-num">01</span>
+    <div>
+      <h2>Primary-source coordinates: six propositions with exact references</h2>
+      <p class="desc">No conflation of periods, no substitution of secondary summaries for primary entries. Select a theme on the left to read it.</p>
+    </div>
+  </section>
+
+  <div class="reader">
+    <div class="chapter-list" id="chapterList" role="tablist" aria-label="Primary-source themes"></div>
+    <div class="chapter-panel" id="chapterPanel"></div>
+  </div>
+
+  <section class="sec-head" id="lab">
+    <span class="sec-num">02</span>
+    <div>
+      <h2>Concept labs: testing three boundaries by hand</h2>
+      <p class="desc">Three independently reproducible experiments: finite observations underdetermine a rule; direct answering versus externalized steps; infinity does not entail containing everything.</p>
+    </div>
+  </section>
+
+  <div class="exp">
+    <div class="lab-tabs" id="labTabs">
+      <button class="lab-tab" data-lab="rule" type="button">Lab 1 · Rule-following</button>
+      <button class="lab-tab" data-lab="token" type="button">Lab 2 · Scratchpad</button>
+      <button class="lab-tab" data-lab="pi" type="button">Lab 3 · π and 7777</button>
+    </div>
+
+    <div class="lab-panel" id="lab-rule">
+      <div class="exp-grid">
+        <div class="ex-card">
+          <h3>Finite observations and "the correct continuation"</h3>
+          <p>Sequence: 2, 4, 6, 8, 10, … What comes next? Given only the initial terms, multiple rules are compatible with all of them; some diverge only at the 501st term or after the 57th input pair.</p>
+          <p class="caption">Basis: Wittgenstein, <em>PI</em> §185 (the +2 pupil) and §§201–202 (the rule-following paradox and its practical answer); Saul Kripke, <em>Wittgenstein on Rules and Private Language</em> (1982), quus: <code>x ⊕ y = x + y</code> if <code>x, y &lt; 57</code>, otherwise <code>= 5</code>.</p>
+          <div class="rule-row" id="ruleChoices"></div>
+          <div class="feedback" id="ruleFeedback" aria-live="polite"></div>
+        </div>
+        <div class="ex-card">
+          <h3>Why this is not "anything goes"</h3>
+          <p>Having raised the paradox at §201, Wittgenstein answers at §202: "<strong>obedience to a rule is a practice</strong>". §§241–242 add that agreement in judgement belongs to a form of life, not to a private reading of a rule.</p>
+          <div class="quote"><span class="tag">Primary text</span>PI §202: {folgt der Regel} ist eine Praxis. ("Following a rule" is a practice.)</div>
+          <p>So there is a correct answer established by training and public criteria, and at the same time that answer is not "automatically" determined by finite data. The two claims do not conflict.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="lab-panel" id="lab-token" hidden>
+      <div class="exp-grid">
+        <div class="ex-card">
+          <h3>Mentally compute 1398 × 4932</h3>
+          <p>First give an answer without tools; then switch to the step-by-step mode and write the external notation out for inspection.</p>
+          <div class="mode-switch">
+            <button class="btn" id="tokDirect" type="button">Answer directly</button>
+            <button class="btn" id="tokSteps" type="button">Externalize steps</button>
+          </div>
+          <div class="tok-demo" id="tokDemo"></div>
+          <div class="feedback" id="tokFeedback" aria-live="polite"></div>
+        </div>
+        <div class="ex-card">
+          <h3>Why external notation changes the result</h3>
+          <p>Step by step: <code>1398 × 4000 = 5,592,000</code>; <code>1398 × 900 = 1,258,200</code>; <code>1398 × 30 = 41,940</code>; <code>1398 × 2 = 2,796</code>; total <strong>6,894,936</strong>.</p>
+          <p class="caption">Pedagogical illustration: the probability bars use fictional demonstration values and do not represent the actual output distribution of any specific model. The point is that externalized notation plus checkable steps markedly reduce unreliability.</p>
+          <div class="quote"><span class="tag">Criterion</span>Integer multiplication can be independently recomputed; correctness is not established by the fluency of generation.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lab-panel" id="lab-pi" hidden>
+      <div class="exp-grid">
+        <div class="ex-card">
+          <h3>Locate 7777 in the first 1600 digits of π</h3>
+          <p>"An infinite decimal must contain every finite digit string" is not a theorem: counterexample <code>0.101001000100001…</code> is infinite yet has no substring <code>11</code>. Whether π is normal remains unproven.</p>
+          <button class="btn" id="piBtn" type="button">Compute and locate 7777</button>
+          <div class="pi-wrap"><div class="pi-box" id="piBox">Click the button to locate the first occurrence of 7777 in the built-in first 1600 decimal digits of π.</div></div>
+          <div class="pi-meta" id="piMeta"></div>
+        </div>
+        <div class="ex-card">
+          <h3>Constructive criterion versus verbal association</h3>
+          <p>The string <code>7777</code> does occur in the decimals of π, first at decimal positions <strong>1589–1592</strong>. What supports the claim is <strong>independent recomputation</strong> (this page generates the first 1600 digits with the Chudnovsky algorithm), not the word "infinite".</p>
+          <div class="quote"><span class="tag">Method</span>Distinguishing "existential verbal association" from "constructive location" is a basic discipline of mathematical reflection.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="sec-head" id="reflect">
+    <span class="sec-num">03</span>
+    <div>
+      <h2>Reflection workbench: turning questions into executable checks</h2>
+      <p class="desc">Five guiding questions, three exercises, and a 12-item four-dimension self-assessment. Notes and progress are stored locally in your browser.</p>
+    </div>
+  </section>
+
+  <div class="reflect-grid">
+    <div class="ex-card">
+      <h3>Five guiding questions</h3>
+      <ol class="step-list">
+        <li><span class="sn">01</span><span>In which practice does my statement count as valid? Who jointly recognises the criterion?</span></li>
+        <li><span class="sn">02</span><span>Am I "deriving by the rule", or supplying an after-the-fact rationalization for an existing result?</span></li>
+        <li><span class="sn">03</span><span>Would the conclusion change if I wrote the reasoning out in external notation?</span></li>
+        <li><span class="sn">04</span><span>Have I substituted "infinite", "complex", or "fluent" for "necessary" or "correct"?</span></li>
+        <li><span class="sn">05</span><span>What is the counterexample or boundary of applicability of this conclusion?</span></li>
+      </ol>
+    </div>
+    <div class="ex-card">
+      <h3>Three exercises</h3>
+      <div id="practiceList"></div>
+      <div class="feedback" id="practiceFeedback" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <div class="ex-card" style="margin-top:18px">
+    <h3>Four-dimension self-assessment (12 items)</h3>
+    <p class="caption">This is not a psychological scale. It only helps locate your tendency in the philosophy of mathematics: Platonism / formalism / intuitionism / Wittgensteinian.</p>
+    <div class="score-note">
+      <b>Scoring and classification logic (publicly documented)</b>
+      <p>The 12 items map to four dimensions, three items each (the A/B/C/D tag before each item marks its dimension). Each item is a 5-point Likert single-choice question: 1 = Strongly disagree, 2 = Disagree, 3 = Neutral, 4 = Agree, 5 = Strongly agree. A dimension's score is the sum of its three chosen values, ranging from 3 to 15; <strong>the highest-scoring dimension is the dominant tendency</strong>. If several dimensions tie for the highest score, all of them are listed and marked as tied — no arbitrary single winner is forced. Clicking "Submit and view results" immediately displays all four scores, the dominant tendency, and the corresponding interpretation. All computation runs locally in your browser; no choices are uploaded.</p>
+    </div>
+    <div class="quiz" id="quizBox"></div>
+    <div class="quiz-actions"><button class="btn" id="quizSubmit" type="button">Submit and view results</button><button class="btn" id="quizReset" type="button">Reset</button></div>
+    <div class="quiz-result" id="quizResult" aria-live="polite"></div>
+  </div>
+
+  <section class="sec-head" id="manual">
+    <span class="sec-num">04</span>
+    <div>
+      <h2>AI engineering manual: from language-games to checkable systems</h2>
+      <p class="desc">6 using principles, 6 development principles, 8 anti-patterns, 3 cases, and a graded 2023–2026 timeline. Every principle carries a criterion and a counterexample.</p>
+    </div>
+  </section>
+
+  <div class="tabs" id="manualTabs">
+    <button class="tab" data-mtab="use" type="button">Using · 6</button>
+    <button class="tab" data-mtab="dev" type="button">Development · 6</button>
+    <button class="tab" data-mtab="anti" type="button">Anti-patterns · 8</button>
+    <button class="tab" data-mtab="cases" type="button">Cases · 3</button>
+    <button class="tab" data-mtab="timeline" type="button">Timeline · 10</button>
+  </div>
+  <div class="tab-panel" id="manualPanel"></div>
+
+  <section class="sec-head" id="method">
+    <span class="sec-num">05</span>
+    <div>
+      <h2>Reusable methodology: SKILL.md</h2>
+      <p class="desc">A five-step procedure with a checklist for mathematical reflection, AI output criteria, and evaluation design; copy it directly into your skills directory.</p>
+    </div>
+  </section>
+
+  <div class="assets-grid">
+    <div class="asset-card">
+      <h3>Wittgenstein's Lens · SKILL.md</h3>
+      <p>Identify the game → locate the criterion → audit rule-following → externalize steps → mark boundaries and counterexamples.</p>
+      <div class="asset-actions">
+        <button class="btn" id="copySkill" type="button">Copy full text</button>
+        <a class="btn" href="assets/wittgenstein-lens-SKILL.md" download>Download SKILL.md</a>
+      </div>
+      <pre class="codeblock" id="skillPreview"></pre>
+      <div class="copy-status" id="copyStatus" aria-live="polite"></div>
+    </div>
+    <div class="asset-card">
+      <h3>Optional expert-role prompt</h3>
+      <p>For discussions with a fixed role, use the following prompt. It is a set of working constraints, not a standalone expert package.</p>
+      <pre class="codeblock" id="rolePrompt">You are an analysis assistant for "mathematical practice and AI checkability".
+In every response you must:
+1) identify the language-game in which the claim is made and its public criterion;
+2) distinguish "deriving by a rule", "statistically reproducing a regularity", and "post-hoc explanation";
+3) externalize key reasoning into independently recomputable or verifiable steps or tool calls;
+4) give at least one counterexample or boundary of applicability;
+5) grade conclusions as "verified / announced·reported / pedagogical illustration";
+6) distinguish primary-text quotation, paraphrase, and your own commentary, with citations;
+7) neither evaluate nor cite third-party material unrelated to the question.</pre>
+      <div class="asset-actions"><button class="btn" id="copyRole" type="button">Copy role prompt</button></div>
+    </div>
+  </div>
+
+  <section class="sec-head" id="verify">
+    <span class="sec-num">06</span>
+    <div>
+      <h2>Sources and fact verification</h2>
+      <p class="desc">All bases are primary texts, scholarly literature, official releases, or independently recomputable calculations performed on this page.</p>
+    </div>
+  </section>
+
+  <div class="sources">
+    <h3>Primary texts and academic literature</h3>
+    <ul>
+      <li>Ludwig Wittgenstein, <em>Philosophical Investigations</em> (1953), §§43, 185, 201–202, 217, 241–242, 293, 360. English translation by G. E. M. Anscombe (revised by P. M. S. Hacker &amp; J. Schulte); Chinese reference: Chen Jiaying.</li>
+      <li>Ludwig Wittgenstein, <em>Tractatus Logico-Philosophicus</em> (1921), 4.461.</li>
+      <li>Ludwig Wittgenstein, <em>Remarks on the Foundations of Mathematics</em>: written 1937–1944, edited by G. H. von Wright, R. Rhees, and G. E. M. Anscombe, published by Blackwell in 1956, revised 1978.</li>
+      <li>Saul A. Kripke, <em>Wittgenstein on Rules and Private Language</em> (Harvard University Press, 1982).</li>
+      <li>Miles Turpin et al., <em>Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting</em>, arXiv:2305.04388 (2023).</li>
+      <li>Tamera Lanham et al., <em>Measuring Faithfulness in Chain-of-Thought Reasoning</em>, arXiv:2307.13702 (2023).</li>
+    </ul>
+    <h3>Independently recomputable checks</h3>
+    <ul>
+      <li><code>1398 × 4932 = 6,894,936</code>; <code>1398 × 2 = 2,796</code>. Lab 2 gives the complete expansion.</li>
+      <li>The first 1600 decimals of π are generated locally with the Chudnovsky algorithm (see <code>js/pi.js</code>); <code>7777</code> first appears at decimal positions 1589–1592.</li>
+      <li>The counterexample <code>0.101001000100001…</code> shows that "infinite" does not entail "contains any finite string"; the normality of π is unproven.</li>
+    </ul>
+    <h3>AI mathematics progress (graded)</h3>
+    <div class="timeline" id="timelineList"></div>
+    <p class="disclaimer">This page is an independent research notebook. Its conclusions rest solely on the primary texts, published literature, and recomputable calculations listed above; the self-assessment is a heuristic tool, not a psychological instrument; the AI principles are empirical recommendations and do not replace case-specific judgment. Developments from 2023–2026 are presented with explicit "verified" versus "announced / reported" grading.</p>
+  </div>
+</main>
+
+<footer class="cp-foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">Usage, Rules, and Checkability · Independent working notes</div>
+    <div class="foot-links"><a href="#top">Back to top</a> · <a href="#method">Download SKILL.md</a> · <a href="#verify">Verification</a></div>
+  </div>
+</footer>
+<button class="to-top" id="toTop" type="button" aria-label="Back to top">↑</button>
+<script src="js/pi.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
